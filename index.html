@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddeley Group · 综合培训体系</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0D1B2A;
+  --dark:   #1A2940;
+  --mid:    #1E3A5F;
+  --teal:   #0E7C7B;
+  --gold:   #C9A84C;
+  --silver: #A8B8C8;
+  --white:  #FFFFFF;
+  --off:    #F4F6F8;
+  --light:  #EAF0F6;
+  --red:    #C0392B;
+  --green:  #1A7A4A;
+  --purple: #5B3A8C;
+  --orange: #D46A2A;
+  --muted:  #8899AA;
+  --blue2:  #285E8E;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,27,42,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; gap: 0;
+  padding: 0 2rem; height: 54px;
+  overflow-x: auto;
+}
+nav a {
+  color: var(--silver); text-decoration: none;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; white-space: nowrap;
+  padding: 0 1rem; height: 54px; display: flex; align-items: center;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+nav a:hover, nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+nav .nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900; font-size: 14px; color: var(--white);
+  margin-right: 2rem; border-bottom: none !important;
+  flex-shrink: 0;
+}
+
+/* ── SECTIONS ── */
+section { min-height: 100vh; padding: 80px 0 60px; position: relative; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* ── HERO ── */
+#hero {
+  background: var(--navy);
+  display: flex; align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(14,124,123,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,124,123,0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-glow {
+  position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(14,124,123,0.18) 0%, transparent 70%);
+  top: -100px; right: -100px; pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  width: 100%;
+}
+.hero-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900; line-height: 1.0;
+  color: var(--white); margin-bottom: 0.4rem;
+}
+.hero-left h1 span { color: var(--gold); }
+.hero-subtitle {
+  font-size: 1rem; color: var(--silver); margin-bottom: 2rem;
+  letter-spacing: 0.05em; font-weight: 300;
+}
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+.htag {
+  padding: 0.3rem 0.8rem; border-radius: 4px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-address {
+  font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace;
+  padding-top: 1.5rem; border-top: 1px solid rgba(168,184,200,0.15);
+}
+.hero-right { display: flex; flex-direction: column; gap: 1rem; }
+.company-card {
+  background: rgba(30,58,95,0.5);
+  border: 1px solid rgba(168,184,200,0.1);
+  border-left: 3px solid var(--accent, var(--teal));
+  border-radius: 8px; padding: 1.1rem 1.4rem;
+  cursor: pointer; transition: all 0.25s;
+  display: flex; align-items: center; gap: 1rem;
+}
+.company-card:hover {
+  background: rgba(30,58,95,0.8);
+  border-color: var(--accent, var(--teal));
+  transform: translateX(6px);
+}
+.company-card .cc-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--muted); min-width: 24px;
+}
+.company-card .cc-name {
+  font-weight: 600; font-size: 0.95rem; color: var(--white);
+}
+.company-card .cc-sub {
+  font-size: 11px; color: var(--silver); margin-top: 2px;
+}
+
+/* ── SECTION HEADER ── */
+.sec-header {
+  margin-bottom: 3rem; padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.sec-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+}
+.sec-tag {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+/* ── CARDS ── */
+.card {
+  background: rgba(30,58,95,0.35);
+  border: 1px solid rgba(168,184,200,0.1);
+  border-radius: 10px; padding: 1.5rem;
+  transition: all 0.25s;
+}
+.card:hover {
+  background: rgba(30,58,95,0.6);
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+.card-accent { border-top: 3px solid var(--accent, var(--teal)); }
+.card-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--muted);
+  letter-spacing: 0.1em; margin-bottom: 0.6rem;
+}
+.card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+.card p, .card li { font-size: 0.875rem; color: var(--silver); line-height: 1.6; }
+.card ul { list-style: none; padding: 0; }
+.card ul li { padding: 0.2rem 0; padding-left: 1rem; position: relative; }
+.card ul li::before {
+  content: ''; position: absolute; left: 0; top: 0.55em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent, var(--teal));
+}
+
+/* ── GRIDS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+/* ── SECTION BGs ── */
+#group    { background: var(--off); color: var(--navy); }
+#group .card { background: white; border-color: rgba(0,0,0,0.08); color: var(--navy); }
+#group .card:hover { background: white; border-color: rgba(14,124,123,0.4); }
+#group .card p, #group .card li { color: #445; }
+#group .sec-header h2, #group .card h3 { color: var(--navy); }
+#group .sec-tag { color: var(--teal); }
+#group .sec-header { border-color: rgba(14,124,123,0.2); }
+
+#talent   { background: var(--dark); }
+#hr-law   { background: var(--off); color: var(--navy); }
+#hr-law .sec-header h2 { color: var(--navy); }
+#hr-law .sec-tag { color: var(--teal); }
+#hr-law .sec-header { border-color: rgba(14,124,123,0.2); }
+#redbridge { background: var(--navy); }
+#insight  { background: var(--dark); }
+#visa     { background: var(--navy); }
+#visa482  { background: var(--off); color: var(--navy); }
+#visa482 .sec-header h2 { color: var(--navy); }
+#visa482 .sec-tag { color: var(--blue2); }
+#visa482 .sec-header { border-color: rgba(40,94,142,0.2); }
+#goodmood { background: var(--dark); }
+#content  { background: var(--navy); }
+#data     { background: var(--dark); }
+#xhs      { background: var(--off); color: var(--navy); }
+#xhs .sec-header h2 { color: var(--navy); }
+#xhs .sec-header { border-color: rgba(192,57,43,0.2); }
+#xhs .sec-tag { color: var(--red); }
+#payment  { background: var(--navy); }
+
+/* light section overrides */
+.light-section .card {
+  background: white; border-color: rgba(0,0,0,0.08); color: var(--navy);
+}
+.light-section .card:hover {
+  border-color: rgba(14,124,123,0.4);
+}
+.light-section .card p, .light-section .card li { color: #445; }
+.light-section .card h3 { color: var(--navy); }
+.light-section .card-num { color: #99a; }
+
+/* ── IC TRACK ── */
+.ic-track {
+  display: flex; gap: 0; margin-top: 2rem; border-radius: 8px; overflow: hidden;
+}
+.ic-step {
+  flex: 1; padding: 1rem 0.8rem; text-align: center;
+  font-size: 12px; font-weight: 600;
+  transition: all 0.2s; cursor: default;
+}
+.ic-step:hover { filter: brightness(1.2); }
+.ic-step .ic-level { font-size: 18px; font-weight: 700; display: block; margin-bottom: 4px; }
+.ic-step .ic-title { font-size: 10px; opacity: 0.85; }
+
+/* ── FLOW STEPS ── */
+.flow {
+  display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+  background: rgba(30,58,95,0.4);
+  border-radius: 10px; padding: 1.2rem 1.5rem; margin-bottom: 2rem;
+}
+.flow-step {
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.flow-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent, var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.flow-label { font-size: 13px; font-weight: 500; color: var(--silver); white-space: nowrap; }
+.flow-arrow { color: var(--gold); font-size: 18px; padding: 0 0.6rem; }
+
+/* ── STAT CARDS ── */
+.stat-card {
+  background: rgba(30,58,95,0.5);
+  border: 1px solid rgba(168,184,200,0.1);
+  border-top: 3px solid var(--accent, var(--teal));
+  border-radius: 10px; padding: 1.5rem;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 900;
+  color: var(--accent, var(--teal)); line-height: 1;
+  display: block; margin-bottom: 0.4rem;
+}
+.stat-label { font-size: 14px; font-weight: 600; color: var(--white); }
+.stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ── VISA TABLE ── */
+.visa-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+.visa-table th {
+  background: rgba(30,58,95,0.8);
+  padding: 0.7rem 1rem; text-align: left;
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+}
+.visa-table td {
+  padding: 0.65rem 1rem; border-bottom: 1px solid rgba(168,184,200,0.07);
+  vertical-align: top; color: var(--silver);
+}
+.visa-table tr:hover td { background: rgba(30,58,95,0.4); color: var(--white); }
+.visa-table .vc { font-family: 'DM Mono', monospace; font-weight: 600; }
+
+/* ── LAW CARDS ── */
+.law-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.law-card {
+  background: white; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.law-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+.law-card-head {
+  padding: 0.8rem 1.2rem;
+  color: white; font-weight: 700; font-size: 14px;
+}
+.law-card-body { padding: 1rem 1.2rem; }
+.law-card-body li {
+  padding: 0.28rem 0; font-size: 13px; color: #334;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  list-style: none; padding-left: 1rem; position: relative;
+}
+.law-card-body li:last-child { border-bottom: none; }
+.law-card-body li::before {
+  content: ''; position: absolute; left: 0; top: 0.55em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--bullet-color, #666);
+}
+
+/* ── EMPLOYER TABLE ── */
+.emp-table { width: 100%; border-collapse: collapse; }
+.emp-table th {
+  background: var(--teal); color: white;
+  padding: 0.7rem 1rem; text-align: left;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+}
+.emp-table td {
+  padding: 0.6rem 1rem; font-size: 13px;
+  border-bottom: 1px solid rgba(168,184,200,0.1);
+  color: var(--silver);
+}
+.emp-table tr:nth-child(even) td { background: rgba(30,58,95,0.3); }
+.emp-table tr:hover td { background: rgba(14,124,123,0.15); color: var(--white); }
+.emp-table .emp-name { color: var(--gold); font-weight: 600; }
+
+/* ── PAYMENT ── */
+.payment-steps {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.pay-step {
+  background: var(--dark);
+  border-radius: 10px; padding: 1.8rem 1.5rem;
+  border-top: 3px solid var(--accent, var(--gold));
+  text-align: center; position: relative; overflow: hidden;
+}
+.pay-step::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+}
+.pay-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem; font-weight: 900; color: var(--gold);
+  line-height: 1; display: block; margin-bottom: 0.5rem;
+}
+.pay-title { font-size: 13px; font-weight: 600; margin-bottom: 0.5rem; }
+.pay-desc { font-size: 12px; color: var(--muted); }
+.pay-trigger {
+  display: inline-block; margin-top: 0.8rem;
+  font-size: 10px; letter-spacing: 0.08em;
+  background: rgba(201,168,76,0.15);
+  color: var(--gold); padding: 0.2rem 0.6rem; border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── CONTENT MATRIX TABLE ── */
+.matrix-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.matrix-table th {
+  background: var(--teal); color: white; padding: 0.7rem 1rem;
+  text-align: left; font-size: 11px; letter-spacing: 0.05em; font-weight: 600;
+}
+.matrix-table td { padding: 0.65rem 1rem; color: var(--silver); vertical-align: top; }
+.matrix-table tr:nth-child(even) td { background: rgba(30,58,95,0.3); }
+.matrix-table tr:hover td { background: rgba(14,124,123,0.1); color: var(--white); }
+.matrix-table td:first-child { color: var(--gold); font-weight: 600; }
+
+/* ── PRODUCT CARDS ── */
+.product-cards {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-bottom: 2rem;
+}
+.product-card {
+  border-radius: 10px; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.product-head {
+  padding: 1.2rem 1.4rem; color: white; font-weight: 700; font-size: 1.05rem;
+}
+.product-desc { font-size: 12px; font-weight: 400; opacity: 0.85; margin-top: 2px; }
+.product-body {
+  background: rgba(30,58,95,0.5);
+  border: 1px solid rgba(168,184,200,0.1);
+  border-top: none; padding: 1.1rem 1.4rem;
+}
+.product-body li {
+  font-size: 13px; color: var(--silver); padding: 0.22rem 0;
+  padding-left: 1rem; position: relative; list-style: none;
+}
+.product-body li::before {
+  content: ''; position: absolute; left: 0; top: 0.55em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--bullet, var(--teal));
+}
+
+/* ── DATA BARS ── */
+.topic-list { list-style: none; }
+.topic-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid rgba(168,184,200,0.06);
+  transition: background 0.15s; border-radius: 4px;
+}
+.topic-item:hover { background: rgba(30,58,95,0.5); }
+.topic-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.topic-text { font-size: 13px; color: var(--silver); flex: 1; }
+.topic-pct {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--gold); font-weight: 500; white-space: nowrap;
+}
+
+/* ── ACCORDION ── */
+.accordion { border-radius: 8px; overflow: hidden; }
+.acc-item { border-bottom: 1px solid rgba(168,184,200,0.08); }
+.acc-item:last-child { border-bottom: none; }
+.acc-header {
+  padding: 1rem 1.2rem; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(30,58,95,0.3); transition: background 0.2s;
+  font-size: 14px; font-weight: 600; user-select: none;
+}
+.acc-header:hover { background: rgba(30,58,95,0.6); }
+.acc-header .acc-arrow { font-size: 12px; color: var(--gold); transition: transform 0.25s; }
+.acc-item.open .acc-arrow { transform: rotate(90deg); }
+.acc-body {
+  max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+  background: rgba(13,27,42,0.4); padding: 0 1.2rem;
+}
+.acc-body.open { padding: 0.8rem 1.2rem 1rem; }
+.acc-body p, .acc-body li { font-size: 13px; color: var(--silver); line-height: 1.7; }
+.acc-body ul { padding-left: 1.2rem; }
+.acc-body li { list-style: disc; }
+
+/* ── BADGE ── */
+.badge {
+  display: inline-block; padding: 0.18rem 0.6rem; border-radius: 4px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  color: white; vertical-align: middle;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy); border-top: 1px solid rgba(201,168,76,0.2);
+  padding: 2.5rem; text-align: center;
+}
+footer p { font-size: 12px; color: var(--muted); }
+footer strong { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; }
+.reveal.visible { animation: fadeUp 0.55s ease forwards; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+}
+.live-dot {
+  display: inline-block; width: 6px; height: 6px;
+  background: var(--teal); border-radius: 50;
+  animation: pulse-dot 1.8s ease infinite;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .law-grid { grid-template-columns: 1fr; }
+  .payment-steps { grid-template-columns: 1fr; }
+  .product-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .flow { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── DIVIDER ── */
+.gold-divider {
+  height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 3rem 0;
+}
+.info-bar {
+  background: rgba(30,58,95,0.5); border-radius: 8px; padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 13px; color: var(--silver); margin-top: 1.5rem;
+}
+.info-bar strong { color: var(--gold); }
+
+.pill {
+  display: inline-block; padding: 0.2rem 0.7rem; border-radius: 20px;
+  font-size: 11px; font-weight: 600; margin: 0.15rem;
+  color: white; white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">SIDDELEY</a>
+  <a href="#group">集团架构</a>
+  <a href="#talent">Talent Link</a>
+  <a href="#hr-law">HR法律</a>
+  <a href="#redbridge">Redbridge</a>
+  <a href="#insight">Insight Idea</a>
+  <a href="#visa">签证科普</a>
+  <a href="#visa482">482/186详解</a>
+  <a href="#goodmood">Good Mood</a>
+  <a href="#content">内容培训</a>
+  <a href="#data">数据洞察</a>
+  <a href="#xhs">小红书</a>
+  <a href="#payment">费用&雇主</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-left reveal">
+        <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--teal);letter-spacing:.15em;margin-bottom:1rem;text-transform:uppercase;">
+          <span class="live-dot"></span>Group Training Manual · 2025
+        </p>
+        <h1>Siddeley<br><span>Group</span></h1>
+        <p class="hero-subtitle">综合培训体系 · Comprehensive Training System</p>
+        <div class="hero-tags">
+          <span class="htag" style="background:rgba(14,124,123,0.2);color:var(--teal);border:1px solid var(--teal);">HR 猎聘</span>
+          <span class="htag" style="background:rgba(40,94,142,0.2);color:#7BB4E0;border:1px solid var(--blue2);">职业路径</span>
+          <span class="htag" style="background:rgba(91,58,140,0.2);color:#A57CE0;border:1px solid var(--purple);">移民律所</span>
+          <span class="htag" style="background:rgba(212,106,42,0.2);color:#F0A070;border:1px solid var(--orange);">品牌营销</span>
+        </div>
+        <p class="hero-address">ABN 88 678 186 091 &nbsp;·&nbsp; Level 9, Tower 3, 18–38 Siddeley St, Docklands VIC 3008</p>
+      </div>
+      <div class="hero-right reveal" style="animation-delay:.15s">
+        <div class="company-card" style="--accent:var(--teal)" onclick="scrollTo('talent')">
+          <div class="cc-num">01</div>
+          <div>
+            <div class="cc-name">Siddeley Talent Link</div>
+            <div class="cc-sub">HR 猎聘 · 职业培训 · 人才输送</div>
+          </div>
+        </div>
+        <div class="company-card" style="--accent:var(--blue2)" onclick="scrollTo('redbridge')">
+          <div class="cc-num">02</div>
+          <div>
+            <div class="cc-name">Redbridge Consulting</div>
+            <div class="cc-sub">职业路径规划 · 雇主匹配</div>
+          </div>
+        </div>
+        <div class="company-card" style="--accent:var(--purple)" onclick="scrollTo('insight')">
+          <div class="cc-num">03</div>
+          <div>
+            <div class="cc-name">Insight Idea 律所</div>
+            <div class="cc-sub">持牌律师 · 签证法律服务</div>
+          </div>
+        </div>
+        <div class="company-card" style="--accent:var(--orange)" onclick="scrollTo('goodmood')">
+          <div class="cc-num">04</div>
+          <div>
+            <div class="cc-name">Good Mood</div>
+            <div class="cc-sub">品牌营销 · 数字广告 · 内容创作</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GROUP OVERVIEW
+═══════════════════════════════════════════ -->
+<section id="group" class="light-section">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2>集团架构总览</h2>
+      <span class="sec-tag">Group Overview</span>
+    </div>
+
+    <div style="text-align:center;margin-bottom:2rem;" class="reveal">
+      <div style="display:inline-block;background:var(--navy);color:white;padding:1rem 2.5rem;border-radius:10px;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:0.5rem;">
+        Siddeley Group
+      </div>
+      <p style="font-size:11px;color:#778;font-family:'DM Mono',monospace;">Level 9, Tower 3 · 18–38 Siddeley St · Docklands VIC 3008</p>
+    </div>
+
+    <div class="grid-2 reveal" style="animation-delay:.1s">
+      <div class="card card-accent" style="--accent:var(--teal)">
+        <div class="card-num">01 · HR 猎聘</div>
+        <h3 style="color:var(--teal)">Siddeley Talent Link</h3>
+        <p style="margin-bottom:1rem;">专注人才诊断、岗位设计、IC培训体系搭建及猎聘交付，为企业提供从结构诊断到人才落地的全链路解决方案。</p>
+        <ul>
+          <li>IC1–IC5 人才分级体系</li>
+          <li>200–400hr 定制培训孵化</li>
+          <li>猎聘 Pipeline 管理</li>
+          <li>职业发展 B2C 咨询</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--blue2)">
+        <div class="card-num">02 · 职业路径</div>
+        <h3 style="color:var(--blue2)">Redbridge Consulting</h3>
+        <p style="margin-bottom:1rem;">立足墨尔本的职业发展与招聘咨询公司，专注为客户提供真实、可落地的职业路径规划与雇主匹配服务。</p>
+        <ul>
+          <li>背景评估与差距分析</li>
+          <li>14天职业路径规划</li>
+          <li>真实雇主网络匹配</li>
+          <li>6个月训练计划 + 400h实践</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--purple)">
+        <div class="card-num">03 · 移民律所</div>
+        <h3 style="color:var(--purple)">Insight Idea 律所</h3>
+        <p style="margin-bottom:1rem;">4位 MARA 持牌常驻律师，深耕澳洲移民签证法律服务，数千例案件经验，提供高成功率的一站式移民解决方案。</p>
+        <ul>
+          <li>482/186/190/189/491 签证</li>
+          <li>AAT 上诉与开庭协助</li>
+          <li>雇主担保合规审查</li>
+          <li>集团内部法律顾问</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--orange)">
+        <div class="card-num">04 · 品牌营销</div>
+        <h3 style="color:var(--orange)">Good Mood</h3>
+        <p style="margin-bottom:1rem;">独立全球化营销公司，六大专业服务板块，以本地化运营构建差异化竞争优势，专注华人市场营销与品牌传播。</p>
+        <ul>
+          <li>品牌策略与创意广告</li>
+          <li>媒介策划与精准营销</li>
+          <li>小红书 73个蓝V账号运营</li>
+          <li>数据驱动增长与转化</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gold-divider"></div>
+    <div class="grid-3 reveal">
+      <div style="padding:1.2rem;background:white;border-radius:8px;border-left:3px solid var(--teal);box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+        <p style="font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;">集团愿景</p>
+        <p style="font-size:13px;color:#334;line-height:1.6;">成为澳洲华人移民与职业发展的首选综合服务平台，以 AI 驱动效率、以专业赢得信任。</p>
+      </div>
+      <div style="padding:1.2rem;background:white;border-radius:8px;border-left:3px solid var(--blue2);box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+        <p style="font-size:11px;color:var(--blue2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;">核心协同</p>
+        <p style="font-size:13px;color:#334;line-height:1.6;">四大子公司共享集团资源、客户池与合规体系，实现移民咨询 → 求职培训 → 品牌推广的全链路闭环。</p>
+      </div>
+      <div style="padding:1.2rem;background:white;border-radius:8px;border-left:3px solid var(--purple);box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+        <p style="font-size:11px;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;">AI 优先战略</p>
+        <p style="font-size:13px;color:#334;line-height:1.6;">优先使用 AI 客服，结合 AI 模型辅助客户评估与职业路径分析，提升服务效率与精准度。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TALENT LINK
+═══════════════════════════════════════════ -->
+<section id="talent">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2 style="color:var(--teal)">Siddeley Talent Link</h2>
+      <span class="sec-tag" style="color:var(--teal)">Sub-Company 01 · HR & Talent</span>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card card-accent" style="--accent:var(--teal)">
+        <div class="card-num">Module 01</div>
+        <h3>Talent Diagnosis<br><span style="color:var(--muted);font-size:.85rem;font-weight:400;">人才诊断</span></h3>
+        <ul>
+          <li>Workforce Structure Analysis</li>
+          <li>识别能力缺口，非单纯人数需求</li>
+          <li>团队 vs 营收漏斗对比分析</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--teal)">
+        <div class="card-num">Module 02</div>
+        <h3>Role Architecture<br><span style="color:var(--muted);font-size:.85rem;font-weight:400;">岗位设计</span></h3>
+        <ul>
+          <li>Job Modeling & JD Design</li>
+          <li>将模糊需求转化为可执行岗位标准</li>
+          <li>明确 KPI、技能栈与 IC 等级</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--teal)">
+        <div class="card-num">Module 03</div>
+        <h3>IC System Design<br><span style="color:var(--muted);font-size:.85rem;font-weight:400;">IC 分级体系</span></h3>
+        <ul>
+          <li>IC1–IC5 绩效分级框架</li>
+          <li>行为标准 · KPI · SOP 设计</li>
+          <li>定义「优秀」的量化标准</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--gold)">
+        <div class="card-num">Module 04</div>
+        <h3>Training & Incubation<br><span style="color:var(--muted);font-size:.85rem;font-weight:400;">培训孵化</span></h3>
+        <ul>
+          <li>200–400hr 定制课程体系</li>
+          <li>与业务目标对齐的实战培训</li>
+          <li>结合真实项目产出</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--gold)">
+        <div class="card-num">Module 05</div>
+        <h3>Talent Delivery<br><span style="color:var(--muted);font-size:.85rem;font-weight:400;">猎聘交付</span></h3>
+        <ul>
+          <li>Headhunting & Talent Pipeline</li>
+          <li>来源筛选，匹配预培训候选人</li>
+          <li>含 IC 毕业生直接推荐</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--gold)">
+        <div class="card-num">Module 06</div>
+        <h3>Career Consulting<br><span style="color:var(--muted);font-size:.85rem;font-weight:400;">职业发展咨询</span></h3>
+        <ul>
+          <li>B2C 候选人能力与职业轨迹提升</li>
+          <li>降低雇主用人风险</li>
+          <li>衔接 Redbridge 求职体系</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gold-divider"></div>
+    <h3 style="color:var(--gold);margin-bottom:1rem;font-size:1rem;" class="reveal">IC 人才发展轨迹</h3>
+    <div class="ic-track reveal">
+      <div class="ic-step" style="background:rgba(168,184,200,0.2);color:var(--silver)">
+        <span class="ic-level">IC 1</span>
+        <span class="ic-title">Foundation<br>基础执行</span>
+      </div>
+      <div class="ic-step" style="background:rgba(14,124,123,0.3);color:var(--teal)">
+        <span class="ic-level">IC 2</span>
+        <span class="ic-title">Execution<br>独立达标</span>
+      </div>
+      <div class="ic-step" style="background:rgba(14,124,123,0.5);color:#7EECEA">
+        <span class="ic-level">IC 3</span>
+        <span class="ic-title">Optimisation<br>提升团队</span>
+      </div>
+      <div class="ic-step" style="background:rgba(201,168,76,0.35);color:var(--gold)">
+        <span class="ic-level">IC 4</span>
+        <span class="ic-title">Strategy<br>战略思维</span>
+      </div>
+      <div class="ic-step" style="background:rgba(201,168,76,0.6);color:#F0D080">
+        <span class="ic-level">IC 5</span>
+        <span class="ic-title">Leadership<br>领导力</span>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:1rem;font-style:italic;" class="reveal">
+      "If a company doesn't know who to hire, the problem is not recruitment — it's structure."
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     HR LAW
+═══════════════════════════════════════════ -->
+<section id="hr-law" class="light-section">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2>澳洲 HR 法律核心要点</h2>
+      <span class="sec-tag">Fair Work Act 2009 · Talent Link Training</span>
+    </div>
+
+    <div class="law-grid reveal">
+      <div class="law-card">
+        <div class="law-card-head" style="background:var(--teal)">① 雇佣关系认定</div>
+        <div class="law-card-body">
+          <ul style="--bullet-color:var(--teal)">
+            <li>雇佣关系取决于实际关系，非合同措辞（Fair Work Act 2009, s15AA）</li>
+            <li>自雇承包商认定：看控制权归属 — 雇主完全控制业务流程则构成雇员（CFMMEU v Personnel Contracting, HCA 2022）</li>
+            <li>口头合同同样可构成有效雇佣关系（Cropper v Energy Action）</li>
+            <li>合法 Unpaid Trial 仅限一个 work shift（4–8小时），超出须付薪</li>
+          </ul>
+        </div>
+      </div>
+      <div class="law-card">
+        <div class="law-card-head" style="background:var(--blue2)">② 薪资与工时</div>
+        <div class="law-card-body">
+          <ul style="--bullet-color:var(--blue2)">
+            <li>法定最低工资：<strong>$24.95/hr</strong>；Casual 工资最低为同等级 125%</li>
+            <li>每周工时上限：<strong>38小时</strong>；超出即为加班，加班最低倍率 125%</li>
+            <li>周六、周日、公共假期、8pm–8am 均为加班时段</li>
+            <li>加班合理性考量：家庭责任、健康风险、行业惯例、雇主通知义务</li>
+          </ul>
+        </div>
+      </div>
+      <div class="law-card">
+        <div class="law-card-head" style="background:var(--purple)">③ 假期与权利</div>
+        <div class="law-card-body">
+          <ul style="--bullet-color:var(--purple)">
+            <li>年假：全职最低 <strong>4周/年</strong>；兼职按比例折算；离职时折算为工资</li>
+            <li>个人事假：<strong>10天/年</strong>（每1/26周累积）；无薪事假每次2天</li>
+            <li>同情假：突发重大事故，<strong>2天</strong>带薪</li>
+            <li>产假：12个月雇佣关系后可申请，最长24个月（无薪）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="law-card">
+        <div class="law-card-head" style="background:var(--orange)">④ 合同终止</div>
+        <div class="law-card-body">
+          <ul style="--bullet-color:var(--orange)">
+            <li>辞职：口头或书面均可；未提前通知可扣最多 <strong>1周</strong> 工资</li>
+            <li>裁员补偿：≥15人企业且工作≥12个月，补偿 <strong>4–16周</strong> 基本工资</li>
+            <li>通知期按工龄：&lt;1年→1周；1–3年→2周；3–5年→3周；5年+→4周</li>
+            <li>弃职：缺勤>3天且14天内无合理回复 = 员工主动放弃劳动关系</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="law-grid reveal" style="margin-top:1.2rem">
+      <div class="law-card">
+        <div class="law-card-head" style="background:var(--red)">⑤ 隐私合规</div>
+        <div class="law-card-body">
+          <ul style="--bullet-color:var(--red)">
+            <li>员工信息为隐私，<strong>不得</strong>用于广告营销等用途</li>
+            <li>必须保管离职员工信息 <strong>至少7年</strong></li>
+            <li>不再需要信息时须立即销毁（如招聘广告关闭后落选者简历）</li>
+          </ul>
+        </div>
+      </div>
+      <div style="background:white;border-radius:10px;padding:1.2rem;border-left:4px solid var(--gold);box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+        <p style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.08em;margin-bottom:.6rem;">⚠ 合规提示</p>
+        <p style="font-size:13px;color:#445;line-height:1.7;">以上内容基于澳洲 <strong>Fair Work Act 2009</strong> 及相关判例，仅供内部培训参考。具体案件请咨询 <strong>Insight Idea 律所</strong> 合规团队。集团员工如有疑问，可通过内部法律顾问通道获取专业意见。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     REDBRIDGE
+═══════════════════════════════════════════ -->
+<section id="redbridge">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2 style="color:#7BB4E0">Redbridge Consulting</h2>
+      <span class="sec-tag" style="color:var(--blue2)">Sub-Company 02 · Career & Recruitment</span>
+    </div>
+
+    <div class="flow reveal" style="--accent:var(--blue2)">
+      <div class="flow-step"><div class="flow-num" style="background:var(--blue2)">1</div><span class="flow-label">了解客户背景</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--blue2)">2</div><span class="flow-label">客户画像分析</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--blue2)">3</div><span class="flow-label">初步路径判断</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--blue2)">4</div><span class="flow-label">线下深入沟通</span></div>
+    </div>
+
+    <div class="grid-2 reveal" style="animation-delay:.1s">
+      <div class="card card-accent" style="--accent:var(--blue2)">
+        <div class="card-num">Service 01</div>
+        <h3>Career Planning · 职业路径规划</h3>
+        <ul>
+          <li>背景与能力评估</li>
+          <li>教育与工作经历深度分析</li>
+          <li>差距与风险识别</li>
+          <li>中长期职业目标设计</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--blue2)">
+        <div class="card-num">Service 02</div>
+        <h3>Employer Matching · 雇主匹配</h3>
+        <ul>
+          <li>核验雇主网络（经过筛选）</li>
+          <li>针对性岗位筛选与推荐</li>
+          <li>面试准备与沟通技巧</li>
+          <li>真实雇主机会直连</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--teal)">
+        <div class="card-num">Service 03</div>
+        <h3>Training & Practice · 培训实践</h3>
+        <ul>
+          <li>14天职业路径分析规划</li>
+          <li>6个月系统训练计划</li>
+          <li>400小时项目实践积累</li>
+          <li>简历优化与职业形象建立</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--teal)">
+        <div class="card-num">Service 04</div>
+        <h3>Professional Partners · 合作生态</h3>
+        <ul>
+          <li>Insight Idea 持牌移民法律支持</li>
+          <li>Good Mood 品牌曝光协同</li>
+          <li>Siddeley Talent Link 人才培训</li>
+          <li>合规信息系统判断支持</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-bar reveal" style="margin-top:2rem">
+      <span style="font-size:16px">🎯</span>
+      <span>目标客群：<strong style="color:var(--gold)">希望在澳洲建立长期职业发展路径</strong> 的人才，包括有移民规划的在职人士、应届毕业生及寻求雇主担保资源的求职者。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     INSIGHT IDEA
+═══════════════════════════════════════════ -->
+<section id="insight">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2 style="color:#A57CE0">Insight Idea · 持牌移民律所</h2>
+      <span class="sec-tag" style="color:var(--purple)">Sub-Company 03 · 4 MARA Licensed Lawyers</span>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card card-accent" style="--accent:var(--purple)">
+        <div class="card-num">业务板块 01</div>
+        <h3>澳洲签证服务</h3>
+        <ul>
+          <li>482 临时技术短缺签证（TSS）</li>
+          <li>186 雇主担保永久居留（ENS）</li>
+          <li>190 / 189 / 491 技术移民</li>
+          <li>Bridging Visa 过桥签证处理</li>
+          <li>600 旅行签证 & De Facto 配偶申请</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--red)">
+        <div class="card-num">业务板块 02</div>
+        <h3>上诉与开庭</h3>
+        <ul>
+          <li>签证拒签后 AAT 上诉申请</li>
+          <li>移民局审查案件专项协助</li>
+          <li>条件 8503（No Further Stay）豁免</li>
+          <li>复杂案件专项法律策略制定</li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="--accent:var(--teal)">
+        <div class="card-num">业务板块 03</div>
+        <h3>合规咨询</h3>
+        <ul>
+          <li>雇主担保 SBS 资格审查</li>
+          <li>Nomination 前置合规检查</li>
+          <li>482 → 186 转换时间线规划</li>
+          <li>集团内部 HR 法律合规顾问</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-4 reveal" style="margin-top:2rem">
+      <div class="stat-card" style="--accent:var(--purple)">
+        <span class="stat-num">4</span>
+        <div class="stat-label">MARA 持牌律师</div>
+        <div class="stat-sub">常驻团队</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--gold)">
+        <span class="stat-num">★★★</span>
+        <div class="stat-label">高案件成功率</div>
+        <div class="stat-sub">数千例经验</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--teal)">
+        <span class="stat-num">1</span>
+        <div class="stat-label">一站式全程服务</div>
+        <div class="stat-sub">个案定制策略</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--blue2)">
+        <span class="stat-num">24/7</span>
+        <div class="stat-label">集团内部支援</div>
+        <div class="stat-sub">优先响应</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     VISA KNOWLEDGE
+═══════════════════════════════════════════ -->
+<section id="visa">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2 style="color:var(--gold)">澳洲签证科普</h2>
+      <span class="sec-tag" style="color:var(--gold)">Visa Knowledge Base · Insight Idea Training</span>
+    </div>
+
+    <div style="overflow-x:auto" class="reveal">
+      <table class="visa-table">
+        <thead>
+          <tr>
+            <th style="width:80px">签证</th>
+            <th>名称</th>
+            <th>类型</th>
+            <th>核心要求</th>
+            <th>PR路径</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="vc" style="color:var(--teal)">482</td>
+            <td style="color:var(--white);font-weight:600">临时技术短缺签证 (TSS)</td>
+            <td><span class="badge" style="background:var(--teal)">临时</span></td>
+            <td>CSOL职业 · SID≥1年经验 · 薪资≥$76k · 雅思5分</td>
+            <td style="color:var(--gold)">→ 186</td>
+          </tr>
+          <tr>
+            <td class="vc" style="color:var(--gold)">186</td>
+            <td style="color:var(--white);font-weight:600">雇主担保永久居留 (ENS)</td>
+            <td><span class="badge" style="background:var(--green)">永居</span></td>
+            <td>DE: 3年经验+职评 / TRT: 482→186 / LA: 劳工协议</td>
+            <td style="color:var(--gold)">直接PR</td>
+          </tr>
+          <tr>
+            <td class="vc" style="color:#7BB4E0">190</td>
+            <td style="color:var(--white);font-weight:600">州担保技术移民</td>
+            <td><span class="badge" style="background:var(--green)">永居</span></td>
+            <td>州/地区政府提名 · EOI打分≥65分</td>
+            <td style="color:var(--gold)">直接PR</td>
+          </tr>
+          <tr>
+            <td class="vc" style="color:var(--purple)">189</td>
+            <td style="color:var(--white);font-weight:600">独立技术移民</td>
+            <td><span class="badge" style="background:var(--green)">永居</span></td>
+            <td>无需担保 · 职业在MLTSSL · 竞争激烈</td>
+            <td style="color:var(--gold)">直接PR</td>
+          </tr>
+          <tr>
+            <td class="vc" style="color:var(--orange)">491</td>
+            <td style="color:var(--white);font-weight:600">偏远地区临时签证</td>
+            <td><span class="badge" style="background:var(--orange)">临时</span></td>
+            <td>州/亲属担保 · 偏远地区生活工作</td>
+            <td style="color:var(--gold)">→ 191</td>
+          </tr>
+          <tr>
+            <td class="vc" style="color:var(--muted)">407</td>
+            <td style="color:var(--white);font-weight:600">培训签证</td>
+            <td><span class="badge" style="background:var(--muted)">临时</span></td>
+            <td>职业培训或专业发展目的来澳</td>
+            <td style="color:var(--muted)">无直接PR</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-bar reveal" style="margin-top:1.5rem">
+      <span>📋</span>
+      <span><strong style="color:var(--teal)">Bridging Visa：</strong>
+        A 不可出境 · B 需申请出境许可 · 条件 8503（No Further Stay）存在则无法申请482 ·
+        <strong style="color:var(--blue2)">600签证</strong>仅旅行，不可工作
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     482 / 186 DEEP DIVE
+═══════════════════════════════════════════ -->
+<section id="visa482" class="light-section">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2>482 & 186 签证详解</h2>
+      <span class="sec-tag">Deep Dive · Client Assessment Logic</span>
+    </div>
+
+    <div class="flow reveal" style="background:rgba(40,94,142,0.1);--accent:var(--blue2)">
+      <div class="flow-step"><div class="flow-num" style="background:var(--blue2)">SA</div><span class="flow-label" style="color:var(--navy)">雇主担保批准</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--blue2)">N</div><span class="flow-label" style="color:var(--navy)">Nomination 提名</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--blue2)">V</div><span class="flow-label" style="color:var(--navy)">递交签证申请</span></div>
+    </div>
+
+    <div class="grid-3 reveal" style="animation-delay:.1s">
+      <div style="background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08)">
+        <div style="background:var(--teal);padding:0.9rem 1.2rem;color:white;font-weight:700">482 基础要求</div>
+        <div style="padding:1.2rem">
+          <ul style="list-style:none;padding:0">
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334;border-bottom:1px solid #f0f2f4">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--teal);display:block"></span>
+              职业在 CSOL（约 <strong>456</strong> 个职业）
+            </li>
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334;border-bottom:1px solid #f0f2f4">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--teal);display:block"></span>
+              Skills in Demand (SID) ≥ <strong>1年</strong>相关工作经验
+            </li>
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334;border-bottom:1px solid #f0f2f4">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--teal);display:block"></span>
+              最低薪资 ~AUD <strong>$76,000</strong>/年（TSMIT）
+            </li>
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334;border-bottom:1px solid #f0f2f4">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--teal);display:block"></span>
+              英语 IELTS ≥ <strong>5分</strong>（或同等）
+            </li>
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--teal);display:block"></span>
+              临时签证，可通过 TRT 转 <strong>186</strong> 永居
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08)">
+        <div style="background:var(--blue2);padding:0.9rem 1.2rem;color:white;font-weight:700">雇主资质 (SBS)</div>
+        <div style="padding:1.2rem">
+          <ul style="list-style:none;padding:0">
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334;border-bottom:1px solid #f0f2f4">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--blue2);display:block"></span>
+              雇主须持有 Standard Business Sponsorship 批准
+            </li>
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334;border-bottom:1px solid #f0f2f4">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--blue2);display:block"></span>
+              职位须与公司主营业务相关（genuine position）
+            </li>
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334;border-bottom:1px solid #f0f2f4">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--blue2);display:block"></span>
+              猎头公司担保 HR/MKT → 合理；担保会计 → 需解释
+            </li>
+            <li style="padding:.3rem 0;padding-left:1rem;position:relative;font-size:13px;color:#334">
+              <span style="position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--blue2);display:block"></span>
+              律所担保会计 → 合理（即使 turnover 不高）
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08)">
+        <div style="background:var(--purple);padding:0.9rem 1.2rem;color:white;font-weight:700">186 三大流派</div>
+        <div style="padding:1.2rem">
+          <p style="font-size:12px;color:#667;margin-bottom:.5rem;font-weight:600">DE · Direct Entry（直接申请）</p>
+          <p style="font-size:12px;color:#445;margin-bottom:.8rem;">3年经验 + 职业评估 · 审理 <strong>14–20个月</strong></p>
+          <p style="font-size:12px;color:#667;margin-bottom:.5rem;font-weight:600">⭐ TRT · Temp Residence Transition（推荐）</p>
+          <p style="font-size:12px;color:#445;margin-bottom:.8rem;">482→186 · 无需提前职评 · 审理约 <strong>6个月</strong></p>
+          <p style="font-size:12px;color:#667;margin-bottom:.5rem;font-weight:600">LA · Labour Agreement</p>
+          <p style="font-size:12px;color:#445;">大型企业/特定行业 · 政府劳工协议</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gold-divider"></div>
+    <h3 style="color:var(--navy);margin-bottom:1rem;font-size:1rem;" class="reveal">客户评估五步逻辑 · Client Assessment Flow</h3>
+    <div class="flow reveal" style="background:rgba(40,94,142,0.08);--accent:var(--blue2)">
+      <div class="flow-step"><div class="flow-num" style="background:var(--teal)">①</div><span class="flow-label" style="color:var(--navy)">学历</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--blue2)">②</div><span class="flow-label" style="color:var(--navy)">工作经验</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--purple)">③</div><span class="flow-label" style="color:var(--navy)">CSOL 核查</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--orange)">④</div><span class="flow-label" style="color:var(--navy)">匹配雇主</span></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><div class="flow-num" style="background:var(--gold)">⑤</div><span class="flow-label" style="color:var(--navy)">递交签证</span></div>
+    </div>
+
+    <div class="accordion reveal" style="margin-top:1rem;background:white;border-radius:10px;box-shadow:0 2px 16px rgba(0,0,0,0.08)">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)" style="color:var(--navy)">
+          🔍 特殊情况：无学历如何替代？
+          <span class="acc-arrow">▶</span>
+        </div>
+        <div class="acc-body">
+          <ul>
+            <li>无相关学历 → 需 <strong>≥5年</strong>相关经验（ANZSCO要求）</li>
+            <li>技能评估（pre-qualification）→ ≥5年高度相关 + 最近5年≥1年</li>
+            <li>SID最低要求 → 最近5年内≥1年（全职或等效）</li>
+            <li>MKT职业（IT背景）→ 3年经验换482，5年换186</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)" style="color:var(--navy)">
+          ⏱ 工作经验如何计算？Part-time / ABN / 雇主变更
+          <span class="acc-arrow">▶</span>
+        </div>
+        <div class="acc-body">
+          <ul>
+            <li><strong>Part-time：</strong>两周至少40小时 = 全职等效；假期可全职</li>
+            <li><strong>ABN自雇：</strong>税单（BAS）是最重要证明，优于 payslip</li>
+            <li><strong>雇主变更：</strong>移民局给予 <strong>180天</strong>宽限期，期间工作时间仍计入经验</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)" style="color:var(--navy)">
+          👥 De Facto 配偶如何申请副申请人？
+          <span class="acc-arrow">▶</span>
+        </div>
+        <div class="acc-body">
+          <p>De facto 指没有结婚但被移民局认可的伴侣关系。一般要求同居<strong>≥12个月</strong>，证明材料包括：</p>
+          <ul style="margin-top:.5rem">
+            <li>联名银行账户</li>
+            <li>联名租房合同</li>
+            <li>同一地址的信件</li>
+            <li>合照或朋友证明信</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)" style="color:var(--navy)">
+          🎯 职业分类案例：客户经理 vs CSOL
+          <span class="acc-arrow">▶</span>
+        </div>
+        <div class="acc-body">
+          <p>客户在国内职称「<strong>客户经理</strong>」，实际职能为 Financial Broker（金融经纪人），本质是客户与金融产品提供方之间的中介。在 CSOL 中更接近 <strong>Customer Service Manager</strong>。</p>
+          <p style="margin-top:.5rem">需要准备：Reference Letter（详述职责）· Payslips · 近5年高度相关证明</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GOOD MOOD
+═══════════════════════════════════════════ -->
+<section id="goodmood">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2 style="color:#F0A070">Good Mood</h2>
+      <span class="sec-tag" style="color:var(--orange)">Sub-Company 04 · Global Marketing Group</span>
+    </div>
+    <p style="color:var(--silver);font-size:1.1rem;margin-bottom:2rem;font-style:italic;" class="reveal">"Making Brands Feel Good."</p>
+
+    <div class="grid-3 reveal">
+      <div class="card card-accent" style="--accent:var(--orange)">
+        <div class="card-num">GM · 01</div>
+        <h3>Brand Strategy · 品牌策略与咨询</h3>
+        <p>品牌定位、架构、命名、视觉识别系统、市场准入、受众调研及长期品牌规划。</p>
+      </div>
+      <div class="card card-accent" style="--accent:var(--orange)">
+        <div class="card-num">GM · 02</div>
+        <h3>Creative & Advertising · 创意与广告</h3>
+        <p>横跨户外、平面、数字及社交媒体的整合营销战役——从宏大创意构思到精湛执行。</p>
+      </div>
+      <div class="card card-accent" style="--accent:var(--orange)">
+        <div class="card-num">GM · 03</div>
+        <h3>Media Planning · 媒介策划与购买</h3>
+        <p>全漏斗媒体策略、渠道规划、程序化广告、效果媒体及衡量框架。</p>
+      </div>
+      <div class="card card-accent" style="--accent:var(--gold)">
+        <div class="card-num">GM · 04</div>
+        <h3>Digital & Precision MKT · 数字精准营销</h3>
+        <p>SEO/SEM、付费社交、数据驱动归因、个性化内容与再营销策略。</p>
+      </div>
+      <div class="card card-accent" style="--accent:var(--gold)">
+        <div class="card-num">GM · 05</div>
+        <h3>Growth Strategy · 增长与转化策略</h3>
+        <p>预算重分配、KPI 架构、内容生产、付费媒体执行、持续迭代优化。</p>
+      </div>
+      <div class="card card-accent" style="--accent:var(--gold)">
+        <div class="card-num">GM · 06</div>
+        <h3>Culturally Wired · 本土文化营销</h3>
+        <p>深耕华人市场，本地化运营，文化语境整合，提升品牌相关性与用户转化效率。</p>
+      </div>
+    </div>
+
+    <div class="grid-4 reveal" style="margin-top:2rem">
+      <div style="background:rgba(212,106,42,0.15);border:1px solid rgba(212,106,42,0.3);border-radius:8px;padding:1rem;text-align:center">
+        <p style="color:var(--orange);font-weight:700;font-size:12px;margin-bottom:.3rem">INTEGRATED</p>
+        <p style="color:var(--silver);font-size:12px;">四大专业领域服务一体化</p>
+      </div>
+      <div style="background:rgba(212,106,42,0.15);border:1px solid rgba(212,106,42,0.3);border-radius:8px;padding:1rem;text-align:center">
+        <p style="color:var(--orange);font-weight:700;font-size:12px;margin-bottom:.3rem">INDEPENDENT</p>
+        <p style="color:var(--silver);font-size:12px;">创意自由，商业导向</p>
+      </div>
+      <div style="background:rgba(212,106,42,0.15);border:1px solid rgba(212,106,42,0.3);border-radius:8px;padding:1rem;text-align:center">
+        <p style="color:var(--orange);font-weight:700;font-size:12px;margin-bottom:.3rem">DATA-LED</p>
+        <p style="color:var(--silver);font-size:12px;">每一步皆数据驱动</p>
+      </div>
+      <div style="background:rgba(212,106,42,0.15);border:1px solid rgba(212,106,42,0.3);border-radius:8px;padding:1rem;text-align:center">
+        <p style="color:var(--orange);font-weight:700;font-size:12px;margin-bottom:.3rem">CULTURALLY WIRED</p>
+        <p style="color:var(--silver);font-size:12px;">本土深耕，行远致广</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTENT TRAINING
+═══════════════════════════════════════════ -->
+<section id="content">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2 style="color:var(--orange)">内容团队培训计划</h2>
+      <span class="sec-tag" style="color:var(--orange)">RB Content Team · 14-Day Onboarding</span>
+    </div>
+
+    <div class="product-cards reveal">
+      <div class="product-card">
+        <div class="product-head" style="background:var(--red)">
+          Emergency
+          <div class="product-desc">签证剩余时间 &lt;1年 · 紧急案例客群</div>
+        </div>
+        <div class="product-body">
+          <ul style="--bullet:var(--red)">
+            <li>紧迫感强，决策速度快</li>
+            <li>痛点：担心签证到期</li>
+            <li>内容方向：解决方案型，提供明确行动路径</li>
+            <li>钩子：「倒计时 X 天，我们怎么帮她续签的」</li>
+          </ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-head" style="background:var(--blue2)">
+          186 Planner
+          <div class="product-desc">签证剩余 1–2年+ · 有明确移民规划</div>
+        </div>
+        <div class="product-body">
+          <ul style="--bullet:var(--blue2)">
+            <li>理性决策，倾向比较多家</li>
+            <li>痛点：路径不清晰，不知如何规划</li>
+            <li>内容方向：知识科普 + 信任建立</li>
+            <li>钩子：「482→186 你需要知道的时间线」</li>
+          </ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-head" style="background:var(--teal)">
+          Job Hunter &amp; Training
+          <div class="product-desc">应届毕业生 / 缺乏经验，希望进入大公司</div>
+        </div>
+        <div class="product-body">
+          <ul style="--bullet:var(--teal)">
+            <li>职场新人，需要引导方向</li>
+            <li>痛点：简历/经验不足</li>
+            <li>内容方向：成长叙事 + 真实案例</li>
+            <li>钩子：「和我一样0经验，怎么拿到大公司offer」</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="gold-divider"></div>
+    <h3 style="color:var(--gold);margin-bottom:1rem;" class="reveal">内容创作四大维度</h3>
+    <div class="grid-4 reveal" style="margin-bottom:2rem">
+      <div style="background:rgba(30,58,95,0.5);border-radius:8px;padding:1rem;border-top:2px solid var(--orange)">
+        <p style="color:var(--orange);font-weight:700;font-size:12px;margin-bottom:.4rem">① 目的明确</p>
+        <p style="color:var(--silver);font-size:13px;">营销 / 种草 / 信息分享</p>
+      </div>
+      <div style="background:rgba(30,58,95,0.5);border-radius:8px;padding:1rem;border-top:2px solid var(--blue2)">
+        <p style="color:#7BB4E0;font-weight:700;font-size:12px;margin-bottom:.4rem">② 客群明确</p>
+        <p style="color:var(--silver);font-size:13px;">内容面向哪类用户</p>
+      </div>
+      <div style="background:rgba(30,58,95,0.5);border-radius:8px;padding:1rem;border-top:2px solid var(--teal)">
+        <p style="color:var(--teal);font-weight:700;font-size:12px;margin-bottom:.4rem">③ 选题明确</p>
+        <p style="color:var(--silver);font-size:13px;">具体写什么问题</p>
+      </div>
+      <div style="background:rgba(30,58,95,0.5);border-radius:8px;padding:1rem;border-top:2px solid var(--gold)">
+        <p style="color:var(--gold);font-weight:700;font-size:12px;margin-bottom:.4rem">④ 风格明确</p>
+        <p style="color:var(--silver);font-size:13px;">人设 / 视角 / 表达方式</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--gold);margin-bottom:1rem;" class="reveal">工作规则速览</h3>
+    <div class="grid-2 reveal">
+      <div class="card">
+        <h3 style="color:var(--orange);margin-bottom:.8rem">📋 产出与选题</h3>
+        <ul>
+          <li>每人每周至少 <strong>3篇</strong>终稿（周一/三/五提交）</li>
+          <li>评估：发布数量 × 专业度 × 质量 × 效率 × 出勤</li>
+          <li>每隔一天发布选题池（案例贴/服务贴），群内接龙先到先得</li>
+          <li>蓝V账号：以「专业移民顾问」视角创作，当前 <strong>73个</strong>账号</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--orange);margin-bottom:.8rem">🗓 培训安排</h3>
+        <ul>
+          <li>培训周期：<strong>14天</strong>，第2天为核心培训说明日</li>
+          <li>工作时间：12:00pm–6:00pm，建议线下参与</li>
+          <li>缺席须提前群内报备，未报备视为缺勤</li>
+          <li>培训理念：创造力优先，边做边学，鼓励真实产出</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     DATA DASHBOARD
+═══════════════════════════════════════════ -->
+<section id="data">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2 style="color:var(--gold)">内容数据洞察</h2>
+      <span class="sec-tag" style="color:var(--gold)">Content Performance Dashboard</span>
+    </div>
+
+    <div class="grid-4 reveal">
+      <div class="stat-card" style="--accent:var(--teal)">
+        <span class="stat-num">1,408</span>
+        <div class="stat-label">总进线客户</div>
+        <div class="stat-sub">Inbound Clients</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--gold)">
+        <span class="stat-num">1,150</span>
+        <div class="stat-label">总留资客户</div>
+        <div class="stat-sub">Retained Leads</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--orange)">
+        <span class="stat-num">73</span>
+        <div class="stat-label">蓝V账号数量</div>
+        <div class="stat-sub">Blue V Accounts</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--blue2)">
+        <span class="stat-num">3</span>
+        <div class="stat-label">核心产品线</div>
+        <div class="stat-sub">Core Products</div>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-top:2rem">
+      <div>
+        <div style="background:var(--teal);padding:.7rem 1rem;border-radius:8px 8px 0 0;font-weight:700;font-size:13px;">
+          进线客户 TOP 话题
+        </div>
+        <ul class="topic-list" style="background:rgba(30,58,95,0.3);border-radius:0 0 8px 8px;padding:.5rem">
+          <li class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span><span class="topic-text">485倒计时剩1年，0经验也能拿PR？</span><span class="topic-pct">3.27%</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span><span class="topic-text">485还剩一年的会计和商科如何...</span><span class="topic-pct">1.63%</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span><span class="topic-text">500友好的拿PR机会，立即锁定</span><span class="topic-pct">1.43%</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span><span class="topic-text">澳洲186申请 · 空位 Bargain...</span><span class="topic-pct">1.25%</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span><span class="topic-text">墨尔本 Focus186 雇主担保到底适不适合</span><span class="topic-pct">1.12%</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--teal)"></span><span class="topic-text">只有14天的时间如何抢救签证</span><span class="topic-pct">1.02%</span></li>
+        </ul>
+      </div>
+      <div>
+        <div style="background:var(--gold);color:var(--navy);padding:.7rem 1rem;border-radius:8px 8px 0 0;font-weight:700;font-size:13px;">
+          留资客户 TOP 话题
+        </div>
+        <ul class="topic-list" style="background:rgba(30,58,95,0.3);border-radius:0 0 8px 8px;padding:.5rem">
+          <li class="topic-item"><span class="topic-dot" style="background:var(--gold)"></span><span class="topic-text">重卡人才也能拿PR了？！</span><span class="topic-pct" style="color:var(--orange)">主要留资</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--gold)"></span><span class="topic-text">485还剩1年？想转482走186TRT...</span><span class="topic-pct" style="color:var(--orange)">活跃话题</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--gold)"></span><span class="topic-text">三名额 AuPR 最快1个月提交</span><span class="topic-pct">2.17%</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--gold)"></span><span class="topic-text">澳洲IT类行业雇主担保路径</span><span class="topic-pct" style="color:var(--orange)">高转化</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--gold)"></span><span class="topic-text">如何从485签证转到186TRT雇主担保</span><span class="topic-pct" style="color:var(--orange)">教育型</span></li>
+          <li class="topic-item"><span class="topic-dot" style="background:var(--gold)"></span><span class="topic-text">分享186雇主担保项目中的真实细节</span><span class="topic-pct" style="color:var(--orange)">留存型</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-bar reveal" style="margin-top:1.5rem;background:rgba(212,106,42,0.15);border:1px solid rgba(212,106,42,0.3)">
+      <span style="font-size:18px">📊</span>
+      <span><strong style="color:var(--orange)">数据洞察：</strong>「485倒计时」「186路径」「就业」是三大核心流量话题。内容选题应围绕签证时效压力、明确PR路径规划、真实雇主担保案例展开，以专业顾问视角降低用户焦虑感，驱动咨询转化。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     XHS MARKETING
+═══════════════════════════════════════════ -->
+<section id="xhs" class="light-section">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2>小红书营销运营</h2>
+      <span class="sec-tag">Xiaohongshu (RED) Marketing Strategy</span>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-bottom:2rem">
+      <div style="background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08)">
+        <div style="background:var(--red);padding:.9rem 1.2rem;color:white;font-weight:700">平台特点</div>
+        <div style="padding:1.2rem">
+          <ul style="list-style:none;padding:0">
+            <li style="padding:.35rem 0;font-size:13px;color:#334;padding-left:1rem;position:relative;border-bottom:1px solid #f0f2f4"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--red);display:block"></span>用户群体：年轻人、留学生、职场新人</li>
+            <li style="padding:.35rem 0;font-size:13px;color:#334;padding-left:1rem;position:relative;border-bottom:1px solid #f0f2f4"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--red);display:block"></span>社区氛围强、内容导向明确、互动率高</li>
+            <li style="padding:.35rem 0;font-size:13px;color:#334;padding-left:1rem;position:relative;border-bottom:1px solid #f0f2f4"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--red);display:block"></span>华人移民目标受众高度集中</li>
+            <li style="padding:.35rem 0;font-size:13px;color:#334;padding-left:1rem;position:relative"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--red);display:block"></span>蓝V账号代表品牌专业度与可信度</li>
+          </ul>
+        </div>
+      </div>
+      <div style="background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08)">
+        <div style="background:var(--orange);padding:.9rem 1.2rem;color:white;font-weight:700">账号策略</div>
+        <div style="padding:1.2rem">
+          <ul style="list-style:none;padding:0">
+            <li style="padding:.35rem 0;font-size:13px;color:#334;padding-left:1rem;position:relative;border-bottom:1px solid #f0f2f4"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--orange);display:block"></span>养号期：模拟真实用户行为，浏览推荐内容</li>
+            <li style="padding:.35rem 0;font-size:13px;color:#334;padding-left:1rem;position:relative;border-bottom:1px solid #f0f2f4"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--orange);display:block"></span>内容定位：与蓝V账号 Funnel 产品线一致</li>
+            <li style="padding:.35rem 0;font-size:13px;color:#334;padding-left:1rem;position:relative;border-bottom:1px solid #f0f2f4"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--orange);display:block"></span>创作者视角：以「专业移民顾问」身份输出</li>
+            <li style="padding:.35rem 0;font-size:13px;color:#334;padding-left:1rem;position:relative"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--orange);display:block"></span>评论区引导咨询，DM 承接转化</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="color:var(--navy);margin-bottom:1rem;" class="reveal">内容策略矩阵</h3>
+    <div style="overflow-x:auto" class="reveal">
+      <table class="matrix-table" style="background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08)">
+        <thead>
+          <tr>
+            <th>帖子类型</th>
+            <th>目标客群</th>
+            <th>核心钩子</th>
+            <th>CTA</th>
+          </tr>
+        </thead>
+        <tbody style="color:var(--navy)">
+          <tr>
+            <td style="color:var(--red);font-weight:600">案例贴（真实背书）</td>
+            <td style="color:#445">所有产品线</td>
+            <td style="color:#334">「和我一样的人是怎么拿到PR的？」</td>
+            <td style="color:#667">评论区留联系方式</td>
+          </tr>
+          <tr>
+            <td style="color:var(--blue2);font-weight:600">服务贴（产品描述）</td>
+            <td style="color:#445">186 Planner / Emergency</td>
+            <td style="color:#334">「你现在的签证状态适合走哪条路？」</td>
+            <td style="color:#667">主页联系我们</td>
+          </tr>
+          <tr>
+            <td style="color:var(--teal);font-weight:600">知识科普贴</td>
+            <td style="color:#445">所有客群</td>
+            <td style="color:#334">「很多人不知道的482→186时间线」</td>
+            <td style="color:#667">收藏 + 关注</td>
+          </tr>
+          <tr>
+            <td style="color:var(--orange);font-weight:600">紧急案例贴</td>
+            <td style="color:#445">Emergency</td>
+            <td style="color:#334">「倒计时28天，我们是怎么帮她续签的」</td>
+            <td style="color:#667">私信咨询</td>
+          </tr>
+          <tr>
+            <td style="color:var(--purple);font-weight:600">雇主真实内幕贴</td>
+            <td style="color:#445">186 Planner</td>
+            <td style="color:#334">「这10家墨尔本雇主正在招聘，附条件」</td>
+            <td style="color:#667">收藏 + 加微信</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PAYMENT & EMPLOYERS
+═══════════════════════════════════════════ -->
+<section id="payment">
+  <div class="container">
+    <div class="sec-header reveal">
+      <h2 style="color:var(--gold)">费用结构 · 合作雇主名录</h2>
+      <span class="sec-tag" style="color:var(--gold)">Payment Structure & Available Employers</span>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div>
+        <h3 style="color:var(--silver);margin-bottom:1.2rem;font-size:0.9rem;letter-spacing:.1em;text-transform:uppercase;">主申请人付款结构 6–5–4</h3>
+        <div class="payment-steps">
+          <div class="pay-step" style="--accent:var(--teal)">
+            <span class="pay-num">6</span>
+            <div class="pay-title">第一笔</div>
+            <div class="pay-desc">签合同时支付，项目启动安排见雇主，签工作合同</div>
+            <span class="pay-trigger">On Contract</span>
+          </div>
+          <div class="pay-step" style="--accent:var(--gold)">
+            <span class="pay-num">5</span>
+            <div class="pay-title">第二笔</div>
+            <div class="pay-desc">雇主提交 Nomination 时支付</div>
+            <span class="pay-trigger">On Nomination</span>
+          </div>
+          <div class="pay-step" style="--accent:var(--orange)">
+            <span class="pay-num">4</span>
+            <div class="pay-title">第三笔</div>
+            <div class="pay-desc">PR 签证获批后支付</div>
+            <span class="pay-trigger">On PR Grant</span>
+          </div>
+        </div>
+
+        <div style="background:rgba(30,58,95,0.5);border-radius:8px;padding:1rem;margin-bottom:.8rem">
+          <p style="font-size:13px;color:var(--silver)">
+            <strong style="color:var(--gold)">副申请人：7–6–5</strong>
+            &nbsp;·&nbsp; 定金 <strong>$2,000</strong>（不退）
+            &nbsp;·&nbsp; 第一笔总计 <strong>$60,000</strong>（一周内补齐尾款）
+          </p>
+        </div>
+        <div style="background:rgba(14,124,123,0.2);border:1px solid var(--teal);border-radius:8px;padding:1rem">
+          <p style="font-size:13px;color:var(--white)">
+            💰 总费用：<strong style="color:var(--gold)">AUD $180,000 + 10% GST</strong>
+            &nbsp;·&nbsp; 移民局签证费约 $4,000–$5,000
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="color:var(--silver);margin-bottom:1.2rem;font-size:0.9rem;letter-spacing:.1em;text-transform:uppercase;">墨尔本合作雇主名录</h3>
+        <div style="overflow-x:auto;border-radius:10px;overflow:hidden">
+          <table class="emp-table">
+            <thead><tr><th>公司类型</th><th>可担保岗位</th></tr></thead>
+            <tbody>
+              <tr><td class="emp-name">二手家具公司</td><td>Marketing Specialist, 物流配送经理, HR Manager</td></tr>
+              <tr><td class="emp-name">物流公司</td><td>机械工程师, 采购经理, 配送经理</td></tr>
+              <tr><td class="emp-name">传媒公司</td><td>Advertising, 摄影师, Video Producer, 剪辑, 导演</td></tr>
+              <tr><td class="emp-name">设计公司</td><td>建筑设计, UI/UX, 平面设计, 数字媒体</td></tr>
+              <tr><td class="emp-name">咨询公司</td><td>HR Manager, 管理咨询顾问</td></tr>
+              <tr><td class="emp-name">啤酒厂</td><td>Marketing Specialist, IT, 商科相关</td></tr>
+              <tr><td class="emp-name">地产公司</td><td>项目经理, 工程造价, 土木工程师, 估价师</td></tr>
+              <tr><td class="emp-name">汽修厂</td><td>机修工, 喷漆技师, 结构技师</td></tr>
+              <tr><td class="emp-name">华人会计事务所</td><td>会计 Accountant</td></tr>
+              <tr><td class="emp-name">通讯公司</td><td>CS, Data Science, 电信工程师, ICT, 系统分析师</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="background:rgba(40,94,142,0.2);border-radius:0 0 8px 8px;padding:.8rem 1rem;font-size:12px;color:var(--silver)">
+          ⚠ 担保名额可能 <strong style="color:var(--gold)">sold out</strong>，预约前请确认
+          &nbsp;·&nbsp; 自家公司可提供 <strong style="color:var(--teal)">485→482</strong> 工作经验路径（应届生优先推荐）
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:white;margin-bottom:.5rem;">Siddeley Group</p>
+  <p>ABN 88 678 186 091 &nbsp;·&nbsp; Level 9, Tower 3, 18–38 Siddeley St, Docklands VIC 3008</p>
+  <p style="margin-top:.5rem">
+    <a href="https://www.redbridgeheadhunter.com.au" style="color:var(--teal);text-decoration:none">redbridgeheadhunter.com.au</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.evolvelawyers.com.au" style="color:var(--purple);text-decoration:none">evolvelawyers.com.au</a>
+    &nbsp;·&nbsp;
+    <span style="color:var(--muted)">Group Training Manual · 2025</span>
+  </p>
+</footer>
+
+<script>
+// ── Nav highlight on scroll ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+function updateNav() {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+
+// ── Scroll reveal ──
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      const delay = parseFloat(e.target.style.animationDelay || 0) * 1000;
+      setTimeout(() => e.target.classList.add('visible'), delay);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+
+// ── Smooth scroll helper ──
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ── Accordion ──
+function toggleAcc(header) {
+  const item = header.parentElement;
+  const body = item.querySelector('.acc-body');
+  const isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.acc-item').forEach(i => {
+    i.classList.remove('open');
+    const b = i.querySelector('.acc-body');
+    b.classList.remove('open');
+    b.style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    body.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 40 + 'px';
+  }
+}
+</script>
+</body>
+</html>
